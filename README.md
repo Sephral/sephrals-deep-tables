@@ -10,7 +10,7 @@
 
 ## Highlights
 
-* **Table library:** 36 ready tables for names, inns, rumors, travel, weather, encounters and loot, in English and German. Preview, then import a group.
+* **Table library:** 50 ready tables for names, inns, rumors, travel, weather, encounters and loot, in English and German. Preview, then import a group.
 * **Rows with conditions:** a row only comes up at night, in the right scene or Region, for the right level or when a story tag is on. The deep roll window says why a row was left out.
 * **Results that act:** a result can place a saved group of monsters, put tokens on the map, play a sound, show a handout or run a macro, with undo.
 * **Tables with a memory:** a table remembers what it gave, even after a restart.
