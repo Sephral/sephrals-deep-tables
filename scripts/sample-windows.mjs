@@ -12,6 +12,7 @@ import {giveFormHtml} from "./give.mjs";
 import {ImportApp} from "./import-app.mjs";
 import {LibraryApp, loadLibrary} from "./library-app.mjs";
 import {PlayerTablesApp} from "./player-tables.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {ACTION_TYPES} from "./actions.mjs";
 import {StoryTagsApp} from "./tags-app.mjs";
 import {onRenderRollTableSheet, onRenderTableResultActions, onRenderTableResultConfig} from "./sheet.mjs";
@@ -254,5 +255,10 @@ export function sampleWindows() {
   add("sheet-view", "tables", t("SDT.Sample.label.sheetView"), () => html("sheet-view", t("SDT.Sample.label.sheetView"),
     async () => tableSheet(makeTable(), false), 560));
   add("journal", "tables", t("SDT.Sample.label.journal"), () => html("journal", t("SDT.Sample.label.journal"), () => journalPage(makeTable()), 420));
+  add("tips", "tables", t("SDT.Sample.label.tips"), () => html("tips", t("SDT.Sample.label.tips"), () => {
+    const element = document.createElement("div");
+    element.innerHTML = tipListHtml(MODULE_ID);
+    return element;
+  }, 520));
   return entries;
 }

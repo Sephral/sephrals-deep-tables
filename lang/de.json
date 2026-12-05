@@ -87,7 +87,7 @@
       "noOther": "Für diese Zeile ist kein anderes Ergebnis übrig.",
       "invalidDraws": "Die Zahl der Würfe ließ sich nicht auswerten, es wird einmal gewürfelt.",
       "invalidQuantity": "Die Menge ließ sich nicht auswerten, es gilt 1",
-      "summary": "Items: {items}, Zeilen: {lines}",
+      "summary": "Gegenstände: {items}, Zeilen: {lines}",
       "post": "Im Chat zeigen",
       "handHint": "Gibt die angehakten Ergebnisse sofort weiter, ohne Chatkarte",
       "left": "Ausgelassen",
@@ -127,10 +127,10 @@
       "selected": "Ausgewählte Tokens",
       "heroes": "Spielerfiguren",
       "others": "Andere Akteure",
-      "nothing": "Es gibt keine Items oder Münzen zum Weitergeben.",
+      "nothing": "Es gibt keine Gegenstände oder Münzen zum Weitergeben.",
       "noActors": "Es gibt keinen Akteur, dem du etwas geben kannst.",
       "noPurse": "Dieses Spielsystem hat keinen Münzbeutel, den das Modul füllen kann. Münzen bleiben Text.",
-      "items": "Items: {count}",
+      "items": "Gegenstände: {count}",
       "done": "{name} hat bekommen: {what}",
       "coinsSkipped": "Diese Münzen haben im Beutel keinen Platz: {coins}",
       "failed": "Das konnte nicht gegeben werden: {names}"
@@ -158,7 +158,7 @@
       "modeHint": "Wer die Ergebniskarte sieht. \"Wie in Foundry\" folgt der Chateinstellung dessen, der würfelt.",
       "quantity": "Menge",
       "quantityShort": "Menge",
-      "quantityHint": "Wie viele: ein Item kommt so oft, auf eine Tabelle wird so oft gewürfelt, ein Text wiederholt sich. Eine Zahl oder eine Formel wie 2d4+1.",
+      "quantityHint": "Wie viele: ein Gegenstand kommt so oft, auf eine Tabelle wird so oft gewürfelt, ein Text wiederholt sich. Eine Zahl oder eine Formel wie 2d4+1.",
       "chance": "Chance dieser Zeile",
       "noteDraws": "Würfe: {draws}",
       "noteDistinct": "Ohne Doppelte",
@@ -184,18 +184,18 @@
       "name": "Name",
       "defaultName": "Importierte Tabelle",
       "formula": "Formel",
-      "items": "Items suchen",
+      "items": "Gegenstände suchen",
       "itemMode": {
         "off": "Nein",
         "world": "In der Welt",
         "all": "In der Welt und in Kompendien"
       },
-      "itemFound": "Passt zu einem Item",
-      "searching": "Suche nach Items",
+      "itemFound": "Passt zu einem Gegenstand",
+      "searching": "Suche nach Gegenständen",
       "range": "Wurf",
       "result": "Ergebnis",
       "nothing": "Noch nichts erkannt. Füge oben eine Liste ein.",
-      "summary": "Zeilen: {count}, Formel: {formula}, Items gefunden: {items}",
+      "summary": "Zeilen: {count}, Formel: {formula}, Gegenstände gefunden: {items}",
       "create": "Tabelle erstellen",
       "created": "Tabelle {name} erstellt.",
       "problem": {
@@ -456,6 +456,13 @@
       "failed": "Der Import ist fehlgeschlagen. Details stehen in der Konsole.",
       "error": "Die Tabellenbibliothek konnte nicht geladen werden."
     },
+    "Tips": {
+      "import": "Im Verzeichnis der Zufallstabellen macht „Tabelle aus Text“ aus einer eingefügten Liste eine fertige Tabelle.",
+      "journal": "Schreibe @DeepTable[Name]{Text} in ein Journal, dann würfelt ein Klick darauf auf die Tabelle mit diesem Namen.",
+      "reset": "Hat eine Tabelle alle Ergebnisse verbraucht, legt „Alle Ergebnisse zurücklegen“ sie wieder ein.",
+      "action": "Jedes Ergebnis auf dem Bogen der Tabelle kann eine „Aktion“ bekommen: Tokens aufstellen, Sound spielen, Journal zeigen.",
+      "undo": "Auf der Karte nimmt „Zurücknehmen“ weg, was eine Aktion aufgestellt oder angewendet hat."
+    },
     "Sample": {
       "group": {
         "roll": "Wurffenster",
@@ -464,6 +471,7 @@
         "tables": "Tabellen und Journale"
       },
       "label": {
+        "tips": "Tipps: Wusstest du?",
         "deep": "Wurf mit Vorschau",
         "deepEmpty": "Wurf mit Vorschau: Tabelle ist leer",
         "card": "Ergebniskarte mit Knöpfen",

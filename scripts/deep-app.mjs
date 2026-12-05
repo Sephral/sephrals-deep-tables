@@ -17,6 +17,7 @@ import {problemText} from "./card.mjs";
 import {MODES} from "./modes.mjs";
 import {trace} from "./debug.mjs";
 import {reasonText, situationText} from "./situation.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 import {partnerHint} from "./hub.mjs";
 
@@ -189,6 +190,7 @@ export class DeepRoll extends HandlebarsApplicationMixin(ApplicationV2) {
   async _onRender(context, options) {
     await super._onRender(context, options);
     this.element.dataset.sdtTheme = setting("theme");
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
     const form = this.element;
     form.querySelector("input[name=draws]")?.addEventListener("change", event => {
       this.inputs.draws = event.currentTarget.value;
@@ -252,6 +254,7 @@ export class DeepRoll extends HandlebarsApplicationMixin(ApplicationV2) {
     if ( !empty ) return;
     await offerReset(empty.uuid);
     countFeature(MODULE_ID, "tableReset");
+    tipUsed(MODULE_ID, "tableReset");
     this.#readInputs();
     await this.reroll();
     this.render();
@@ -262,6 +265,7 @@ export class DeepRoll extends HandlebarsApplicationMixin(ApplicationV2) {
     const doc = await fromUuid(target.dataset.uuid).catch(() => null);
     if ( !doc || !await resetTable(doc) ) return;
     countFeature(MODULE_ID, "tableReset");
+    tipUsed(MODULE_ID, "tableReset");
     this.#readInputs();
     await this.reroll();
     this.render();

@@ -9,6 +9,7 @@ import {actionOf, autoRows, isComplete, referenceOf, spreadCells, MAX_TOKENS} fr
 import {pickPosition} from "./bridges.mjs";
 import {cardOf} from "./card.mjs";
 import {trace} from "./debug.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** The id of Saved Encounters. */
@@ -303,6 +304,7 @@ export async function runRowAction(message, row) {
     at: Date.now()}];
   await message.update({[`flags.${MODULE_ID}.card.runs`]: runs});
   countFeature(MODULE_ID, "actionRun");
+  tipUsed(MODULE_ID, "actionRun");
   trace.add("action", {type: found.action.type, table: found.table.name, result: found.result.id, text: done.text});
   return true;
 }
@@ -349,6 +351,7 @@ export async function undoRowAction(message, key) {
   }
   await message.update({[`flags.${MODULE_ID}.card.runs`]: runsOf(message).filter(entry => entry.k !== key)});
   countFeature(MODULE_ID, "actionUndo");
+  tipUsed(MODULE_ID, "actionUndo");
   trace.add("action undone", {key});
   return true;
 }

@@ -5,6 +5,7 @@
 import {MODULE_ID, TEMPLATES, addSettingsGear, esc, setting, t} from "./config.mjs";
 import {parseTableText} from "./parse-text.mjs";
 import {trace} from "./debug.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -206,6 +207,7 @@ export class ImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const table = await RollTable.implementation.create({name, formula: parsed.formula, results});
     trace.add("table imported", {rows: results.length, items: results.filter(r => r.type === "document").length});
     countFeature(MODULE_ID, "tableImported");
+    tipUsed(MODULE_ID, "tableImported");
     ui.notifications.info(t("SDT.Import.created", {name: table.name}));
     await this.close();
     table.sheet.render(true);

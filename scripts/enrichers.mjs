@@ -7,6 +7,7 @@ import {MODULE_ID, esc, t} from "./config.mjs";
 import {openDeepRoll} from "./deep-app.mjs";
 import {resolveTable} from "./engine.mjs";
 import {canRoll, drawNow} from "./flow.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** @DeepTable[ref]{label} */
@@ -75,6 +76,7 @@ export function registerEnrichers() {
     const table = await resolveTable(link.dataset.sdtTable);
     if ( !table || !canRoll(table) ) return;
     countFeature(MODULE_ID, "journalRoll");
+    tipUsed(MODULE_ID, "journalRoll");
     if ( event.shiftKey ) await openDeepRoll(table);
     else await drawNow(table);
   }, true);

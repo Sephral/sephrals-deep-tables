@@ -189,9 +189,14 @@ Tables set up with an older table module keep working without it. Its quantity o
 | Party level for rows with a level range | World | Auto from the characters, Manual (the number below) or Off, which ignores level conditions |
 | Party level, set by hand | World | Used with Manual |
 | Roll tables of Roll Triggers with Deep Tables | World | Only while Roll Triggers is active. A trigger that rolls a table posts the Deep Tables card |
+| Show tips (Did you know?) | This browser | The line “Did you know?” at the top of the deep roll window, see *Tips* |
 | Story tags | GM | Opens the list of story tags |
 | Run self test | GM | See below |
 | Save debug file | GM | See below |
+
+## Tips
+
+The top of the deep roll window shows one short tip about a feature you have not used yet in this world (table from text, `@DeepTable` links in journals, bringing results back, actions on results and undoing them). *Show me* opens the window or points at the control, the arrow shows the next tip, the cross hides this tip for good, and *No tips* switches the line off. The client setting *Show tips* brings it back. Which tips you have used or hidden is kept in this browser only, nothing is sent. The sample window *Tips* lists all of them.
 
 ## Self test
 

@@ -25,6 +25,7 @@ import {onGetHeaderControls, onGetRollTableContextOptions, onRenderRollTableDire
   onRenderTableResultActions, onRenderTableResultConfig} from "./sheet.mjs";
 import {onRenderChatMessage} from "./toolbar.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
+import {registerTips} from "./tips.mjs";
 import {registerUsage} from "./usage.mjs";
 
 /** Redraw what the module shows after a language or look change. */
@@ -62,6 +63,14 @@ async function apiRoll(table, options = {}) {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  // "Did you know?" tips in the deep roll window, for features that are easy to miss (the GM only)
+  registerTips(MODULE_ID, [
+    {key: "tableImported", text: "SDT.Tips.import", player: false, show: () => openImport()},
+    {key: "journalRoll", text: "SDT.Tips.journal", player: false},
+    {key: "tableReset", text: "SDT.Tips.reset", player: false},
+    {key: "actionRun", text: "SDT.Tips.action", player: false},
+    {key: "actionUndo", text: "SDT.Tips.undo", player: false}
+  ]);
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw,
@@ -70,7 +79,7 @@ Hooks.once("init", () => {
   // Counted only on the active GM's client, like every Sephral module
   registerUsage(MODULE_ID, {
     features: ["deepRoll", "drawNow", "cardPosted", "lineRerolled", "givenToActor", "pileCreated", "ledgerAdded",
-      "tableImported", "journalRoll", "tableReset", "actionRun", "actionUndo", "playerRoll", "triggerRoll", "libraryOpen", "libraryImport", "conditionsSet", "conditionsApplied", "storyTagSet"],
+      "tableImported", "journalRoll", "tableReset", "actionRun", "actionUndo", "playerRoll", "triggerRoll", "libraryOpen", "libraryImport", "conditionsSet", "conditionsApplied", "storyTagSet", "deepHandOver"],
     settings: ["theme", "showChances", "maxDepth", "autoActions", "triggerTables"]
   });
   registerDebug();

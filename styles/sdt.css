@@ -361,6 +361,15 @@
   border: 0;
 }
 
+/* The table name takes the free room, so a long name or its placeholder is not cut off */
+.sdt-import-body .sdt-options .sdt-field:first-child {
+  flex: 1 1 160px;
+}
+
+.sdt-import-body .sdt-options .sdt-field:first-child input[type="text"] {
+  width: 100%;
+}
+
 .sdt-preview {
   min-height: 80px;
   max-height: 260px;

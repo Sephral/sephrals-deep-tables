@@ -456,6 +456,13 @@
       "failed": "The import failed. See the console for details.",
       "error": "The table library could not be loaded."
     },
+    "Tips": {
+      "import": "In the roll tables directory, “Table from text” turns a pasted list into a finished table.",
+      "journal": "Write @DeepTable[Name]{Text} in a journal, and a click on it draws from the table with that name.",
+      "reset": "When a table has used up all its results, “Bring all results back” puts them in again.",
+      "action": "Every result on the table sheet can get an “Action”: place tokens, play a sound or show a journal.",
+      "undo": "On the card, “Undo” removes what an action placed or applied."
+    },
     "Sample": {
       "group": {
         "roll": "Roll window",
@@ -465,6 +472,7 @@
       },
       "label": {
         "deep": "Deep roll window",
+        "tips": "Tips: Did you know?",
         "deepEmpty": "Deep roll: table out of results",
         "card": "Result card with buttons",
         "cardNotes": "Result card: notes and trigger",

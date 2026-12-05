@@ -6,6 +6,7 @@ import {MODULE_ID, t} from "./config.mjs";
 import {postCard} from "./card.mjs";
 import {markDrawn, resetTable, resolveTable, rollTable, settingsOf} from "./engine.mjs";
 import {runAutoActions} from "./act.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /**
@@ -61,6 +62,7 @@ export async function emptyTable(table) {
   if ( !yes ) return;
   await resetTable(table);
   countFeature(MODULE_ID, "tableReset");
+  tipUsed(MODULE_ID, "tableReset");
   ui.notifications.info(t("SDT.Draw.reset", {name}));
 }
 
