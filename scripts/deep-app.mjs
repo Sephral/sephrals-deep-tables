@@ -4,7 +4,7 @@
  * posts the card. The GM can also hand the results over at once, without a card.
  */
 
-import {MODULE_ID, TEMPLATES, addSettingsGear, imageOr, setting, t} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, addSettingsGear, diceText, imageOr, setting, t} from "./config.mjs";
 import {coinLabel} from "./coins.mjs";
 import {coinsText, summarize} from "./draw.mjs";
 import {countersOf, offerReset, putBack, resetTable, resolveTable, rerollLine, rollTable, settingsOf,
@@ -115,7 +115,7 @@ export class DeepRoll extends HandlebarsApplicationMixin(ApplicationV2) {
     context.theme = setting("theme");
     context.name = this.table.name;
     context.img = imageOr(this.table.img);
-    context.formulaText = this.table.formula;
+    context.formulaText = diceText(this.table.formula);
     context.draws = this.inputs.draws;
     context.distinct = this.inputs.distinct;
     context.modes = MODES.map(value => ({value, label: t(`SDT.Mode.${value}`), selected: value === this.inputs.mode}));
@@ -136,7 +136,7 @@ export class DeepRoll extends HandlebarsApplicationMixin(ApplicationV2) {
       name: line.kind === "coins" ? coinsText(line.coins, coinLabel) : (line.kind === "text" ? line.text : line.name),
       path: (line.path.length > 1) ? line.path.join(" › ") : "",
       invalid: line.invalid,
-      formula: line.formula,
+      formula: diceText(line.formula),
       editable: line.kind === "item",
       quantity: line.quantity,
       countText: (line.kind === "link" && line.quantity > 1) ? `× ${line.quantity}` : "",

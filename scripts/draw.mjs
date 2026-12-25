@@ -136,12 +136,31 @@ function recordLeft(state, table, left) {
 /* -------------------------------------------- */
 
 /**
- * A formula as typed by a GM, made rollable: "2d4 × 10" and "2d4x10" become "2d4*10".
+ * A formula with dice as Foundry reads them. German speakers write a die with W (1W6), Foundry only knows d.
+ * @param {string} text
+ * @returns {string}
+ */
+export function readDice(text) {
+  return String(text ?? "").replace(/\b(\d*)w(?=\d+\b|%)/gi, "$1d");
+}
+
+/**
+ * A formula as people write it, only for reading: the die with the letter of their language.
+ * @param {string} formula
+ * @param {string} [letter="d"]
+ * @returns {string}
+ */
+export function showDice(formula, letter = "d") {
+  return String(formula ?? "").replace(/\b(\d*)d(?=\d+|%)/gi, (match, count) => `${count}${letter}`);
+}
+
+/**
+ * A formula as typed by a GM, made rollable: "2d4 × 10" and "2d4x10" become "2d4*10", "2W4" becomes "2d4".
  * @param {string} text
  * @returns {string}
  */
 export function normalizeFormula(text) {
-  return String(text ?? "").trim().replace(/(\d)\s*[x×]\s*(?=\d)/gi, "$1*").replace(/\s+/g, " ");
+  return readDice(text).trim().replace(/(\d)\s*[x×]\s*(?=\d)/gi, "$1*").replace(/\s+/g, " ");
 }
 
 /**

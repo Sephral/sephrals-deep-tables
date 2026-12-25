@@ -2,7 +2,8 @@
  * The window that makes a roll table from pasted text: a preview of what was recognized, then the table.
  */
 
-import {MODULE_ID, TEMPLATES, addSettingsGear, esc, setting, t} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, addSettingsGear, diceText, esc, setting, t} from "./config.mjs";
+import {readDice} from "./draw.mjs";
 import {parseTableText} from "./parse-text.mjs";
 import {trace} from "./debug.mjs";
 import {tipUsed} from "./tips.mjs";
@@ -34,7 +35,8 @@ export async function openImport(text = "") {
  */
 export function parseProblemText(problem) {
   const key = `SDT.Import.problem.${problem.kind}`;
-  return game.i18n.has(key) ? t(key, problem.data ?? {}) : problem.kind;
+  const data = problem.data ?? {};
+  return game.i18n.has(key) ? t(key, data.formula ? {...data, formula: diceText(data.formula)} : data) : problem.kind;
 }
 
 /**
@@ -100,6 +102,7 @@ export class ImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
     context.text = this.inputs.text;
     context.name = this.inputs.name;
     context.formula = this.inputs.formula;
+    context.formulaExample = diceText("1d20");
     context.itemModes = ["off", "world", "all"].map(value => ({value, label: t(`SDT.Import.itemMode.${value}`),
       selected: this.inputs.items === value}));
     return context;
@@ -150,7 +153,7 @@ export class ImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   #parsed() {
     const parsed = parseTableText(this.inputs.text);
-    const formula = this.inputs.formula.trim();
+    const formula = readDice(this.inputs.formula).trim();
     if ( formula ) parsed.formula = formula;
     return parsed;
   }
@@ -174,7 +177,7 @@ export class ImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const formulaField = el.querySelector("[name=formula]");
     if ( !keepFields ) {
       if ( !this.inputs.name ) nameField.placeholder = parsed.name || t("SDT.Import.defaultName");
-      if ( !this.inputs.formula ) formulaField.placeholder = parsed.formula || "1d20";
+      if ( !this.inputs.formula ) formulaField.placeholder = diceText(parsed.formula || "1d20");
     }
     let matched = 0;
     const rows = parsed.rows.map(row => {
@@ -188,7 +191,7 @@ export class ImportApp extends HandlebarsApplicationMixin(ApplicationV2) {
       ? `${problems ? `<ul class="sdt-notes">${problems}</ul>` : ""}<table class="sdt-table"><thead><tr><th class="sdt-r">${esc(t("SDT.Import.range"))}</th><th>${esc(t("SDT.Import.result"))}</th></tr></thead><tbody>${rows}</tbody></table>`
       : `<p class="sdt-empty"><i class="fa-solid fa-file-lines" inert></i> ${esc(t("SDT.Import.nothing"))}</p>`;
     el.querySelector("[data-summary]").textContent = parsed.rows.length
-      ? t("SDT.Import.summary", {count: parsed.rows.length, formula: parsed.formula, items: matched}) : "";
+      ? t("SDT.Import.summary", {count: parsed.rows.length, formula: diceText(parsed.formula), items: matched}) : "";
     el.querySelector("[data-action=create]").disabled = !parsed.rows.length;
   }
 

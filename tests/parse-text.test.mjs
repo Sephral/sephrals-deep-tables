@@ -13,6 +13,14 @@ test("ranges with a header line", () => {
   assert.deepEqual(t.problems, []);
 });
 
+test("a German header with W for the die", () => {
+  const t = parseTableText("W20 Begegnungen\n1-10 Goblin\n11-20 Ork");
+  assert.equal(t.name, "Begegnungen");
+  assert.equal(t.formula, "1d20");
+  assert.equal(parseTableText("Beute (2W6)\n2-7 Nichts\n8-12 Gold").formula, "2d6");
+  assert.equal(parseTableText("Beute [W%]\n1-100 Gold").formula, "1d100");
+});
+
 test("single numbers with a colon, dot or bracket", () => {
   const t = parseTableText("1: a\n2. b\n3) c\n4 - d");
   assert.deepEqual(t.rows.map(r => r.text), ["a", "b", "c", "d"]);

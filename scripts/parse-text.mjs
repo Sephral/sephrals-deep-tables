@@ -4,8 +4,10 @@
  * line with the name and the formula ("d20 Encounters").
  */
 
-/** The dice of a header or the formula: d20, 1d6, 2d6+1, d% */
-const DICE = "(?:\\d*d\\d+|d%)(?:\\s*[+-]\\s*\\d+)?";
+import {readDice} from "./draw.mjs";
+
+/** The dice of a header or the formula: d20, 1d6, 2d6+1, d%, in German W20 */
+const DICE = "(?:\\d*[dw]\\d+|[dw]%)(?:\\s*[+-]\\s*\\d+)?";
 
 /** "d20 Encounters", "1d100: Loot" */
 const HEADER_FIRST = new RegExp(`^(${DICE})\\s*[:.\\-–—]?\\s+(\\D.*)$`, "i");
@@ -35,12 +37,12 @@ const WEIGHTED = /^(.+?)\s*(?:\||;|\t)\s*(\d{1,4})\s*$/;
  */
 
 /**
- * The formula of a header written in short form: "d20" is "1d20", "d%" is "1d100".
+ * The formula of a header written in short form: "d20" and "W20" are "1d20", "d%" is "1d100".
  * @param {string} text
  * @returns {string}
  */
 export function normalizeDice(text) {
-  return String(text).replace(/\s+/g, "").replace(/^d/i, "1d").replace(/d%/i, "d100").toLowerCase();
+  return readDice(String(text).replace(/\s+/g, "")).replace(/^d/i, "1d").replace(/d%/i, "d100").toLowerCase();
 }
 
 /**

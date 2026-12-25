@@ -399,6 +399,16 @@
   color: var(--sdt-ink);
 }
 
+/* Foundry frames tables and their heads */
+.sdt-app .sdt-table,
+.sdt-app .sdt-table thead,
+.sdt-app .sdt-table tbody,
+.sdt-app .sdt-table tr {
+  margin: 0;
+  border: 0;
+  text-shadow: none;
+}
+
 .sdt-table th,
 .sdt-table td {
   padding: 3px 10px;

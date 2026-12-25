@@ -8,6 +8,7 @@ import {MODULE_ID, isActive, setting, t} from "./config.mjs";
 import {actionOf, autoRows, isComplete, referenceOf, spreadCells, MAX_TOKENS} from "./actions.mjs";
 import {pickPosition} from "./bridges.mjs";
 import {cardOf} from "./card.mjs";
+import {normalizeFormula} from "./draw.mjs";
 import {trace} from "./debug.mjs";
 import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
@@ -56,7 +57,7 @@ async function actionOfRow(row) {
  * @returns {Promise<number>}
  */
 async function countOf(formula, fallback) {
-  const text = String(formula ?? "").trim();
+  const text = normalizeFormula(formula);
   if ( !text ) return fallback;
   try {
     const roll = new Roll(text);

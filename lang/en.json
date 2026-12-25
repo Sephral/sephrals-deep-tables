@@ -72,6 +72,9 @@
       "deep": "Deep roll",
       "now": "Draw now"
     },
+    "Dice": {
+      "letter": "d"
+    },
     "Deep": {
       "title": "Deep roll: {name}",
       "draws": "Draws",

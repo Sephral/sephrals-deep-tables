@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {MAX_LINES, drawTable, drawnMarks, excludeFromLines, layout, newState, parseCoinText, resolveQuantity, summarize}
+import {MAX_LINES, drawTable, drawnMarks, excludeFromLines, layout, newState, normalizeFormula, parseCoinText, readDice, resolveQuantity, showDice, summarize}
   from "../scripts/draw.mjs";
 
 const COINS = [{key: "gp", abbr: "gp"}, {key: "sp", abbr: "sp"}];
@@ -286,4 +286,15 @@ test("a text result that links to an enchantment of a template item gives that i
   assert.equal(one.img, "w.webp");
   const [two] = await drawTable(t, d);
   assert.equal(two.kind, "text");
+});
+
+test("dice are read with W and shown with the letter of the language", () => {
+  assert.equal(readDice("1W4+1"), "1d4+1");
+  assert.equal(readDice("W20 + 2w6"), "d20 + 2d6");
+  assert.equal(normalizeFormula("2W4 × 10"), "2d4*10");
+  assert.equal(showDice("1d20", "W"), "1W20");
+  assert.equal(showDice("4d6dl1 + 1d%", "W"), "4W6dl1 + 1W%");
+  assert.equal(showDice("2d4*10"), "2d4*10");
+  assert.equal(showDice("", "W"), "");
+  assert.deepEqual(parseCoinText("2W6 GM", [{key: "gp", abbr: "GM"}]), [{formula: "2d6", key: "gp"}]);
 });

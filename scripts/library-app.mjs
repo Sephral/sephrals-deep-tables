@@ -3,7 +3,7 @@
  * world, in the language of the module, into a folder, skipping the ones that are in the world already.
  */
 
-import {MODULE_ID, TEMPLATES, addSettingsGear, setting, t} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, addSettingsGear, diceText, setting, t} from "./config.mjs";
 import {addMissingTags} from "./conditions.mjs";
 import {forcedLanguage} from "./language.mjs";
 import {GROUPS, LIB_LANGUAGES, formulaOf, isPart, neededTags, planImport, previewText, rowsOf, tableData, validateLibrary}
@@ -228,16 +228,18 @@ export class LibraryApp extends HandlebarsApplicationMixin(ApplicationV2) {
       }
       return parts.join(" · ");
     };
+    // an inline roll reads as its dice, and amounts of coins are dice too
+    const read = text => diceText(previewText(text, this.library.tables).replace(/\[\[([^\]]+)\]\]/g, "$1"));
     return {
       name: table.name,
       description: table.description ?? "",
-      formula: formulaOf(table),
+      formula: diceText(formulaOf(table)),
       imported: existing.has(table.key),
       rows: rowsOf(table).map(row => {
         const range = (row.range[0] === row.range[1]) ? String(row.range[0]) : t("SDT.Library.range", {from: row.range[0], to: row.range[1]});
         const inner = row.table ? this.library.tables.get(row.table) : null;
-        return {range, text: inner ? `[${inner.name}]` : previewText(row.text, this.library.tables),
-          note: previewText(row.note, this.library.tables), quantity: row.quantity ? `× ${row.quantity}` : "",
+        return {range, text: inner ? `[${inner.name}]` : read(row.text),
+          note: read(row.note), quantity: row.quantity ? `× ${diceText(row.quantity)}` : "",
           table: !!inner, condition: conditionText(row.conditions)};
       })
     };
