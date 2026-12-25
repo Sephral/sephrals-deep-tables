@@ -202,6 +202,16 @@ The top of the deep roll window shows one short tip about a feature you have not
 
 *Run self test* in the module settings checks what the module needs in Foundry: roll tables, the table window, text enrichers, chat, its windows, a test draw, the memory of tables, the actions, the list for players and the module socket, the placing of tokens, statuses and audio, the situation and the check of rows with conditions, the shipped table library, the coins of the game system and, when active, Saved Encounters, the module for loot piles and the Loot Ledger. The result comes as a notification and a chat message only you see, with the Foundry version the module was verified with. After a Foundry update you get a one time notice to run it.
 
+## Module tools
+
+When Sephral's modules bring more than two tools, one button in the token controls on the left collects them: *Sephral’s Module Tools* (grid icon). A click opens a small window that lists every tool by name, sorted into categories. With many modules it has a tab for each category, a search and the tools used last. It only shows what this user may use.
+
+The star behind a name keeps a tool in the bar, right below the button, and another click takes it out again. Every user decides this for themselves. Until then a few tools are chosen. Switches that show a state, for example a running recording, always stay in the bar, and so do the buttons of all other modules.
+
+Arrow keys move through the list, Enter opens a tool and Escape closes the window. With one or two tools there is no such button, and the modules keep their own buttons in the bar.
+
+This module is listed as *Table library* for the GM, and as *Tables to roll* for players while there are tables for them.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message.

@@ -10,7 +10,8 @@ import {countersOf, putBack, resetTable, resolveTable, rollTable, snapshotTable}
 import {runRowAction, undoRowAction} from "./act.mjs";
 import {canRoll, drawNow, postRoll} from "./flow.mjs";
 import {registerHubModule} from "./hub.mjs";
-import {PlayerTablesApp, openPlayerTables, readyPlayerTables, refreshPlayerTables, rollListed,
+import {registerTools} from "./menu.mjs";
+import {PlayerTablesApp, openPlayerTables, playerTables, readyPlayerTables, refreshPlayerTables, rollListed,
   syncPlayerTables} from "./player-tables.mjs";
 import {ImportApp, openImport} from "./import-app.mjs";
 import {LibraryApp, importLibrary, loadLibrary, openLibrary} from "./library-app.mjs";
@@ -63,6 +64,10 @@ async function apiRoll(table, options = {}) {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [
+    {id: "library", title: "SDT.Library.title", icon: "fa-solid fa-book-atlas", category: "table", order: 45, visible: () => game.user.isGM, open: () => openLibrary()},
+    {id: "tables", title: "SDT.Players.title", icon: "fa-solid fa-dice-d20", category: "table", order: 45, visible: () => !game.user.isGM && (playerTables().length > 0), open: () => openPlayerTables()}
+  ]});
   // "Did you know?" tips in the deep roll window, for features that are easy to miss (the GM only)
   registerTips(MODULE_ID, [
     {key: "tableImported", text: "SDT.Tips.import", player: false, show: () => openImport()},
@@ -74,7 +79,11 @@ Hooks.once("init", () => {
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw,
-    players: refreshPlayerTables
+    players: () => {
+      refreshPlayerTables();
+      // The menu "Module tools" lists the tables for players only while there are some
+      if ( !game.user.isGM ) ui.controls?.render({reset: true});
+    }
   });
   // Counted only on the active GM's client, like every Sephral module
   registerUsage(MODULE_ID, {
